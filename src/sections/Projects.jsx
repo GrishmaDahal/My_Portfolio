@@ -1,125 +1,130 @@
-import './Projects.css'
+import { useRef, useState, useEffect, useCallback } from 'react'
+import { ArrowRight, ArrowLeft } from '../Components/Icons'
+import { GITHUB } from '../constants'
 
 const PROJECTS = [
-  {
-    tag: 'Python', title: 'Ant Simulation',
-    desc: 'Models ant colony behavior and movement patterns using Python simulation techniques.',
-    github: 'https://github.com/GrishmaDahal/Ant_Simulation_Project',
-    image: '/ant.png',
-    tagBg: '#fef3c7', tagColor: '#92400e',
-  },
-  {
-    tag: 'C', title: 'Contact Management',
-    desc: 'Command-line contact management system for storing and managing contact records efficiently.',
-    github: 'https://github.com/GrishmaDahal/Contact_Management_System',
-    image: '/contact.png',
-    tagBg: '#dbeafe', tagColor: '#1e40af',
-  },
-  {
-    tag: 'C++', title: 'Quiz Application',
-    desc: 'Interactive quiz app with multiple choice questions and score tracking built in C++.',
-    github: 'https://github.com/GrishmaDahal/Quiz',
-    image: '/Quiz.png',
-    tagBg: '#f3e8ff', tagColor: '#7e22ce',
-  },
-  {
-    tag: 'HTML & CSS', title: 'University Website',
-    desc: 'Fully responsive university website designed and built using pure HTML and CSS.',
-    github: 'https://github.com/GrishmaDahal/University_Website_Project',
-    image: '/university.png',
-    tagBg: '#fce7f3', tagColor: '#9d174d',
-  },
-  {
-    tag: 'Python · ML', title: 'Lung Cancer Prediction',
-    desc: 'Machine learning model predicting lung cancer risk using Python and data analysis.',
-    github: 'https://github.com/GrishmaDahal/Lung_Cancer_Prediction',
-    image: '/lung.png',
-    tagBg: '#dcfce7', tagColor: '#166534',
-  },
-  {
-    tag: 'Django', title: 'Django LMS',
-    desc: 'A full-featured Learning Management System prototype with Django & MySQL.',
-    github: 'https://github.com/GrishmaDahal/Django-Project-LMS',
-    image: '/lms.png',
-    tagBg: '#e0f2fe', tagColor: '#075985',
-  },
-  {
-    tag: 'Full Stack', title: 'Sticky Notes App',
-    desc: 'Full stack sticky notes application with frontend and backend integration.',
-    github: 'https://github.com/GrishmaDahal/Sticky_Notes_App',
-    image: '/stickynotes.png',
-    tagBg: '#fff7ed', tagColor: '#9a3412',
-  },
-  {
-    tag: 'Python · Data', title: 'Book Data Pipeline',
-    desc: 'Advanced data pipeline for scraping, processing and analyzing book data at scale.',
-    github: 'https://github.com/GrishmaDahal/Book_Data_Pipeline',
-    image: '/bookdata.png',
-    tagBg: '#fdf4ff', tagColor: '#86198f',
-  },
+  { title: 'StyleMind', desc: 'Smart Wardrobe Assistant using Computer Vision', github: 'https://github.com/GrishmaDahal/Stylemind-Smart_Wardrobe_Assistant_for_Women_using_Computer_Vision', image: '/stylemind.png' },
+  { title: 'Ant Simulation', desc: 'Ant colony behavior simulated in Python', github: 'https://github.com/GrishmaDahal/Ant_Simulation_Project', image: '/ant.png' },
+  { title: 'Contact Management', desc: 'Command-line contact manager in C', github: 'https://github.com/GrishmaDahal/Contact_Management_System', image: '/contact.png' },
+  { title: 'Quiz Application', desc: 'Interactive quiz app built in C++', github: 'https://github.com/GrishmaDahal/Quiz', image: '/Quiz.png' },
+  { title: 'University Website', desc: 'Responsive site in pure HTML & CSS', github: 'https://github.com/GrishmaDahal/University_Website_Project', image: '/university.png' },
+  { title: 'Lung Cancer Prediction', desc: 'ML model predicting lung cancer risk', github: 'https://github.com/GrishmaDahal/Lung_Cancer_Prediction', image: '/lung.png' },
+  { title: 'Django LMS', desc: 'Learning Management System with Django & MySQL', github: 'https://github.com/GrishmaDahal/Django-Project-LMS', image: '/lms.png' },
+  { title: 'Sticky Notes App', desc: 'Full stack sticky notes application', github: 'https://github.com/GrishmaDahal/Sticky_Notes_App', image: '/stickynotes.png' },
+  { title: 'Book Data Pipeline', desc: 'Scrape, process and analyze book data', github: 'https://github.com/GrishmaDahal/Book_Data_Pipeline', image: '/bookdata.png' },
 ]
 
-export default function Projects() {
-  return (
-    <section id="projects" className="projects">
-      <div className="reveal">
-        <h2 className="projects-title">Project & <em>contributions.</em></h2>
-      </div>
+const GAP = 16 // matches gap-4
 
-      <div className="projects-grid">
-        {PROJECTS.map((p, i) => (
+const arrowBtn =
+  'flex h-9 w-9 items-center justify-center rounded-full border border-line bg-card text-plum transition hover:bg-plum hover:text-on-plum disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-card disabled:hover:text-plum'
+
+export default function Projects() {
+  const track = useRef(null)
+  const drag = useRef({ down: false, startX: 0, startLeft: 0, moved: false })
+  const [dragging, setDragging] = useState(false)
+  const [edges, setEdges] = useState({ start: true, end: false })
+
+  const update = useCallback(() => {
+    const el = track.current
+    if (!el) return
+    const max = el.scrollWidth - el.clientWidth
+    setEdges({ start: el.scrollLeft <= 2, end: el.scrollLeft >= max - 2 })
+  }, [])
+
+  useEffect(() => {
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [update])
+
+  const slide = (dir) => {
+    const el = track.current
+    el.scrollBy({ left: dir * (el.firstElementChild.offsetWidth + GAP) * 2, behavior: 'smooth' })
+  }
+
+  /* Mouse drag (touch uses native swipe) */
+  const onPointerDown = (e) => {
+    if (e.pointerType !== 'mouse') return
+    drag.current = { down: true, startX: e.clientX, startLeft: track.current.scrollLeft, moved: false }
+  }
+  const onPointerMove = (e) => {
+    const d = drag.current
+    if (!d.down) return
+    const dx = e.clientX - d.startX
+    if (!d.moved && Math.abs(dx) > 5) { d.moved = true; setDragging(true) }
+    if (d.moved) track.current.scrollLeft = d.startLeft - dx
+  }
+  const endDrag = () => {
+    if (!drag.current.down) return
+    drag.current.down = false
+    setDragging(false)
+  }
+  const onClickCapture = (e) => {
+    // don't open a project link if the user was dragging
+    if (drag.current.moved) { e.preventDefault(); e.stopPropagation(); drag.current.moved = false }
+  }
+
+  return (
+    <section id="projects" className="relative bg-soft px-6 py-20 lg:px-16 lg:py-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+        <div className="reveal-left">
+          <p className="mb-3 flex items-center gap-3 text-xs tracking-[0.2em] text-plum uppercase">
+            My Projects <span className="h-px w-16 bg-plum/40" />
+          </p>
+          <h2 className="font-display text-4xl font-semibold text-plum sm:text-5xl">Featured Projects</h2>
+          <p className="mt-4 max-w-xs text-ink/90">Projects that showcase my skills and passion. Slide to see more.</p>
           <a
-            key={p.title}
-            href={p.github}
+            href={GITHUB}
             target="_blank"
             rel="noreferrer"
-            className={`project-card reveal delay-${(i % 4) + 1}`}
+            className="mt-7 inline-flex items-center gap-2 rounded-full border border-plum px-6 py-2.5 text-sm text-plum transition hover:bg-plum hover:text-on-plum"
           >
-            {/* Thumbnail */}
-            <div className="project-thumb">
-              <img
-                src={p.image}
-                alt={p.title}
-                className="project-thumb-img"
-              />
-              {/* Hover overlay */}
-              <div className="project-overlay">
-                <span className="project-overlay-label">View on GitHub →</span>
-              </div>
-            </div>
-
-            {/* Card footer */}
-            <div className="project-info">
-              <div className="project-info-top">
-                <h3 className="project-name">{p.title}</h3>
-                <span
-                  className="project-tag"
-                  style={{ background: p.tagBg, color: p.tagColor }}
-                >
-                  {p.tag}
-                </span>
-              </div>
-              <p className="project-desc">{p.desc}</p>
-            </div>
+            View All Projects <ArrowRight className="h-4 w-4" />
           </a>
-        ))}
-      </div>
+        </div>
 
-      {/* View More CTA */}
-      <div className="projects-more reveal">
-        <p className="projects-more-text">Want to see more?</p>
-        <a
-          href="https://github.com/GrishmaDahal"
-          target="_blank"
-          rel="noreferrer"
-          className="projects-more-btn"
-        >
-          <svg className="projects-more-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836a9.59 9.59 0 012.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
-          </svg>
-          View all projects on GitHub
-          <span className="projects-more-arrow">→</span>
-        </a>
+        <div className="reveal flex min-w-0 items-center gap-3">
+          <div
+            ref={track}
+            onScroll={update}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={endDrag}
+            onPointerLeave={endDrag}
+            onClickCapture={onClickCapture}
+            className={`no-scrollbar flex min-w-0 flex-1 gap-4 overflow-x-auto pb-2 select-none ${
+              dragging ? 'cursor-grabbing snap-none' : 'cursor-grab snap-x snap-mandatory'
+            }`}
+          >
+            {PROJECTS.map((p) => (
+              <a
+                key={p.title}
+                href={p.github}
+                target="_blank"
+                rel="noreferrer"
+                draggable={false}
+                className="group w-[220px] shrink-0 snap-start overflow-hidden rounded-2xl border border-line bg-solid shadow-[0_6px_24px_rgba(92,45,102,0.08)] transition hover:-translate-y-1"
+              >
+                <img src={p.image} alt={p.title} draggable={false} className="h-28 w-full bg-blob object-cover" />
+                <div className="flex items-center justify-between gap-2 p-4">
+                  <div>
+                    <h3 className="font-display text-base font-semibold text-ink">{p.title}</h3>
+                    <p className="mt-1 text-xs text-muted">{p.desc}</p>
+                  </div>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blob/60 text-plum transition group-hover:bg-plum group-hover:text-on-plum">
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-3">
+            <button onClick={() => slide(-1)} disabled={edges.start} aria-label="Previous projects" className={arrowBtn}><ArrowLeft className="h-4 w-4" /></button>
+            <button onClick={() => slide(1)} disabled={edges.end} aria-label="Next projects" className={arrowBtn}><ArrowRight className="h-4 w-4" /></button>
+          </div>
+        </div>
       </div>
     </section>
   )
