@@ -4,14 +4,14 @@ import { GITHUB } from '../constants'
 
 const PROJECTS = [
   { title: 'StyleMind', desc: 'Smart Wardrobe Assistant using Computer Vision', github: 'https://github.com/GrishmaDahal/Stylemind-Smart_Wardrobe_Assistant_for_Women_using_Computer_Vision', image: '/stylemind.png' },
+  { title: 'Sticky Notes App', desc: 'Full stack sticky notes application', github: 'https://github.com/GrishmaDahal/Sticky_Notes_App', image: '/stickynotes.png' },
+  { title: 'Django LMS', desc: 'Learning Management System with Django & MySQL', github: 'https://github.com/GrishmaDahal/Django-Project-LMS', image: '/lms.png' },
+  { title: 'Book Data Pipeline', desc: 'Scrape, process and analyze book data', github: 'https://github.com/GrishmaDahal/Book_Data_Pipeline', image: '/bookdata.png' },
   { title: 'Ant Simulation', desc: 'Ant colony behavior simulated in Python', github: 'https://github.com/GrishmaDahal/Ant_Simulation_Project', image: '/ant.png' },
   { title: 'Contact Management', desc: 'Command-line contact manager in C', github: 'https://github.com/GrishmaDahal/Contact_Management_System', image: '/contact.png' },
   { title: 'Quiz Application', desc: 'Interactive quiz app built in C++', github: 'https://github.com/GrishmaDahal/Quiz', image: '/Quiz.png' },
   { title: 'University Website', desc: 'Responsive site in pure HTML & CSS', github: 'https://github.com/GrishmaDahal/University_Website_Project', image: '/university.png' },
   { title: 'Lung Cancer Prediction', desc: 'ML model predicting lung cancer risk', github: 'https://github.com/GrishmaDahal/Lung_Cancer_Prediction', image: '/lung.png' },
-  { title: 'Django LMS', desc: 'Learning Management System with Django & MySQL', github: 'https://github.com/GrishmaDahal/Django-Project-LMS', image: '/lms.png' },
-  { title: 'Sticky Notes App', desc: 'Full stack sticky notes application', github: 'https://github.com/GrishmaDahal/Sticky_Notes_App', image: '/stickynotes.png' },
-  { title: 'Book Data Pipeline', desc: 'Scrape, process and analyze book data', github: 'https://github.com/GrishmaDahal/Book_Data_Pipeline', image: '/bookdata.png' },
 ]
 
 const GAP = 16 // matches gap-4
