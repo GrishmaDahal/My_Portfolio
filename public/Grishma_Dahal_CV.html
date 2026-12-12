@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grishma Dahal – CV</title>
+<style>
+  @page { size: A4; margin: 0; }
+  html { background: #e6e6e6; }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 10pt;
+    line-height: 1.5;
+    color: #000;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 24px auto;
+    padding: 14mm 17mm;
+    box-sizing: border-box;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,.25);
+  }
+  a { color: #000; text-decoration: underline; }
+  p { margin: 0; }
+
+  header { text-align: center; }
+  h1.name {
+    font-size: 22pt;
+    font-weight: normal;
+    font-variant: small-caps;
+    margin: 0 0 6px;
+    line-height: 1.2;
+  }
+  .title { font-size: 10pt; margin-bottom: 4px; }
+  .contact { font-size: 10pt; }
+
+  h2 {
+    font-size: 12pt;
+    font-weight: normal;
+    font-variant: small-caps;
+    border-bottom: 1.5px solid #000;
+    margin: 14px 0 6px;
+    padding-bottom: 1px;
+    line-height: 1.4;
+  }
+  .summary { text-align: justify; }
+
+  .project { margin-left: 5.3mm; margin-top: 6px; }
+  .project .head { font-weight: bold; }
+  .project .tech { font-style: italic; }
+  ul.dash { list-style: none; margin: 0; padding: 0; }
+  ul.dash li { position: relative; padding-left: 8mm; }
+  ul.dash li::before { content: "–"; position: absolute; left: 2.5mm; }
+
+  .edu { margin-left: 5.3mm; margin-top: 6px; }
+  .edu .row { display: flex; justify-content: space-between; gap: 16px; }
+  .edu .row p { font-weight: bold; }
+  .edu .school { font-style: italic; }
+
+  .cert { margin-left: 5.3mm; margin-top: 4px; }
+  .cert .name { position: relative; padding-left: 8mm; font-weight: bold; }
+  .cert .name::before { content: "–"; position: absolute; left: 2.5mm; font-weight: normal; }
+  .cert .desc { padding-left: 8mm; }
+
+  @media print {
+    html { background: #fff; }
+    body { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="name">Grishma Dahal</h1>
+  <p class="title">Computer Engineering Student</p>
+  <p class="contact">
+    <a href="mailto:itsmegrishmaa@gmail.com">itsmegrishmaa@gmail.com</a> |
+    <a href="https://www.linkedin.com/in/grishma-dahal/">LinkedIn</a> |
+    <a href="https://github.com/GrishmaDahal">GitHub</a> |
+    <a href="https://grishmadahal.com.np/">Portfolio</a>
+  </p>
+</header>
+
+<h2>Summary</h2>
+<p class="summary">Final-year Computer Engineering student with hands-on experience building full-stack web applications with Django and React, and AI-powered features including computer vision and LLM integration.</p>
+
+<h2>Skills</h2>
+<p><strong>Languages:</strong> Python, C, C++, JavaScript, SQL</p>
+<p><strong>Frontend:</strong> HTML5, CSS3, React</p>
+<p><strong>Backend:</strong> Django, REST APIs, Microsoft SQL Server, PostgreSQL</p>
+<p><strong>AI / ML:</strong> Machine Learning, Computer Vision, LLM Integration, Prompt Engineering</p>
+
+<h2>Projects</h2>
+
+<div class="project">
+  <p class="head">StyleMind – AI Wardrobe &amp; Styling App</p>
+  <p class="tech">Technologies: Django, PostgreSQL, React, Three.js, Gemini</p>
+  <ul class="dash">
+    <li>Built the Django REST backend and PostgreSQL database (minor project, team of four).</li>
+    <li>Features MobileNetV2 clothing classification, KNN outfit recommender, virtual try-on powered by OOTDiffusion, and a Gemini chatbot.</li>
+  </ul>
+</div>
+
+<div class="project">
+  <p class="head">Django LMS</p>
+  <p class="tech">Technologies: Django, Python, REST APIs</p>
+  <ul class="dash">
+    <li>Built a learning management system with course creation, enrolment, progress tracking, and role-based access control.</li>
+  </ul>
+</div>
+
+<div class="project">
+  <p class="head">Lung Cancer Prediction</p>
+  <p class="tech">Technologies: Python, scikit-learn</p>
+  <ul class="dash">
+    <li>Built a model to predict lung cancer risk from clinical data, with feature engineering and evaluation.</li>
+  </ul>
+</div>
+
+<div class="project">
+  <p class="head">Sticky Notes App</p>
+  <p class="tech">Technologies: React, Django REST Framework, SQLite3</p>
+  <ul class="dash">
+    <li>Built a full-stack sticky notes application with a React frontend and a Django REST Framework backend, using RESTful APIs, CORS handling, and SQLite3 as the database.</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+
+<div class="edu">
+  <div class="row">
+    <p>Bachelor of Engineering in Computer Engineering</p>
+    <p>2080 B.S. – Present</p>
+  </div>
+  <p class="school">Himalaya College of Engineering, Lalitpur – Tribhuvan University</p>
+</div>
+
+<div class="edu">
+  <div class="row">
+    <p>Higher Secondary Education (+2), Science</p>
+    <p>2077 – 2080 B.S.</p>
+  </div>
+  <p class="school">VS Niketan College, Kathmandu</p>
+</div>
+
+<h2>Certifications &amp; Non-Credit Training</h2>
+
+<div class="cert">
+  <p class="name">HTML &amp; CSS Training Certificate</p>
+  <p class="desc">Training in HTML5, CSS3, responsive web design, and layout principles.</p>
+</div>
+<div class="cert">
+  <p class="name">Django Training Certificate</p>
+  <p class="desc">Hands-on training in Django, including ORM, views, templates, and web application development.</p>
+</div>
+<div class="cert">
+  <p class="name">LLM &amp; Generative AI Training</p>
+  <p class="desc">Introduction to Large Language Models (LLMs), Generative AI concepts, and practical applications.</p>
+</div>
+<div class="cert">
+  <p class="name">Data Science &amp; Machine Learning</p>
+  <p class="desc">Training in predictive modeling, data analysis, and machine learning techniques.</p>
+</div>
+<div class="cert">
+  <p class="name">Python Development &amp; Algorithmic Problem-Solving</p>
+  <p class="desc">Focused on Python programming, data structures, algorithms, and backend logic.</p>
+</div>
+
+</body>
+</html>
